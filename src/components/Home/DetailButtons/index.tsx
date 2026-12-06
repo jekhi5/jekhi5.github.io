@@ -1,8 +1,21 @@
-import { FaFilePdf, FaGithub, FaLinkedin } from 'react-icons/fa';
+import {
+    FaFilePdf,
+    FaGithub,
+    FaLinkedin,
+    FaEnvelopeOpenText,
+} from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 export default function DetailButtons() {
     return (
         <div className="d-flex justify-content-center gap-3">
+            <Link
+                to={`/blog`}
+                className="btn btn-outline-dark d-flex align-items-center gap-1"
+            >
+                <FaEnvelopeOpenText />
+                Blog
+            </Link>
             <a
                 href="https://www.linkedin.com/in/jacob-e-kline"
                 target="_blank"

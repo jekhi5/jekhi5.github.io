@@ -8,8 +8,8 @@ export default function Home() {
                 <img
                     src={require('../../data/imageData/profile.jpg')}
                     alt="Photograph of Jacob"
-                    height="333"
-                    width="250"
+                    height="375"
+                    width="375"
                     className="img-fluid rounded-circle mb-3 shadow"
                 />
 

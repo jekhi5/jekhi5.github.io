@@ -1,17 +1,36 @@
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { posts } from './index';
+import { allBlogs } from '../../../data/BlogPosts/index';
 import MarkdownBlogPost from '../PostComponent';
 import { formatBlogDate } from 'utils/dateFormatters';
 import RetractableText from '../RetractableText';
 import { BACKWARD_ARROW } from 'utils/unicodeMarks';
+import { BlogPost } from 'types';
 
 export default function BlogPostRouter() {
+    const { blogId } = useParams<{ blogId: string }>();
+    const { year } = useParams<{ year: string }>();
     const { postId } = useParams<{ postId: string }>();
 
-    const post = posts.find((p) => p.id === postId);
+    const blog = allBlogs.find((b) => b.id === blogId);
+
+    if (
+        !blog ||
+        (blog.kind === 'annual' && year === undefined) ||
+        (blog.kind === 'static' && year !== undefined) ||
+        (blog.kind === 'annual' && isNaN(Number(year)))
+    ) {
+        return <Navigate to="/blog/unknown" replace />;
+    }
+
+    const post =
+        year !== undefined
+            ? (blog.posts[Number(year)] as BlogPost[]).find(
+                  (p) => p.id === postId,
+              )
+            : (blog.posts as BlogPost[]).find((p) => p.id === postId);
 
     if (!post) {
-        return <Navigate to="/blog" replace />;
+        return <Navigate to={`/blog/${blogId}/unknown`} replace />;
     }
 
     return (
@@ -24,7 +43,7 @@ export default function BlogPostRouter() {
                 }}
             >
                 <Link
-                    to="/blog"
+                    to={`/blog/${blogId}`}
                     style={{
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -41,7 +60,7 @@ export default function BlogPostRouter() {
                         (e.currentTarget.style.color = '#3b82f6')
                     }
                 >
-                    {`${BACKWARD_ARROW} Back to Blog`}
+                    {`${BACKWARD_ARROW} Back to ${blog.name} blog`}
                 </Link>
             </div>
             {post.prePostDialogueBoxes &&

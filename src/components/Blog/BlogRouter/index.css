@@ -1,0 +1,17 @@
+.post-list {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.post-list h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #1f2937;
+}
+
+@media (max-width: 768px) {
+    .post-list h2 {
+        font-size: 2rem;
+    }
+}

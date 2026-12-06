@@ -51,6 +51,25 @@ export interface DialogueBox {
     startOpen?: boolean;
 }
 
+export abstract class Blog {
+    abstract id: string;
+    abstract kind: 'annual' | 'static';
+    abstract name: string;
+    abstract summary: string;
+    abstract tags?: string[];
+    abstract posts: BlogPost[] | Record<number, BlogPost[]>; // year: posts[]
+}
+
+export interface AnnualBlog extends Blog {
+    kind: 'annual';
+    posts: Record<number, BlogPost[]>; // year: posts[]
+}
+
+export interface StaticBlog extends Blog {
+    kind: 'static';
+    posts: BlogPost[];
+}
+
 export interface BlogPost {
     id: string;
     title: string;

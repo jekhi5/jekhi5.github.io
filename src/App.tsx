@@ -8,9 +8,10 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import WorkHistory from 'components/WorkHistory';
 import ContactForm from 'components/ContactForm';
 import BlogList from 'components/Blog/index';
-import BlogPostRouter from 'components/Blog/BlogPosts/BlogPostRouter';
+import BlogPostRouter from 'components/Blog/BlogPostRouter';
 import ScrollToTop from 'components/ScrollToTop';
 import { ReduceMotionProvider } from 'context/SmoothScrollContext';
+import BlogRouter from 'components/Blog/BlogRouter';
 
 function App() {
     return (
@@ -24,13 +25,21 @@ function App() {
                     <Route path="/work" element={<WorkHistory />} />
                     <Route path="/contact" element={<ContactForm />} />
                     <Route path="/blog" element={<BlogList />} />
-                    <Route path="/blog/:postId" element={<BlogPostRouter />} />
+                    <Route path="/blog/unknown" element={<BlogList />} />
+                    <Route path="/blog/:blogId" element={<BlogRouter />} />
+                    <Route
+                        path="/blog/:blogId/unknown"
+                        element={<BlogRouter />}
+                    />
+                    <Route
+                        path="/blog/:blogId/:year?/:postId"
+                        element={<BlogPostRouter />}
+                    />
                     <Route path="*" element={<Home />} />
                 </Routes>
             </div>
         </ReduceMotionProvider>
     );
-    
 }
 
 export default App;

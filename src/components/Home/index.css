@@ -1,6 +1,5 @@
-body {
-    overflow: hidden;
-    padding-top: 80px;
+.home-page {
+    min-height: calc(100vh - 80px);
 }
 
 .shadow {

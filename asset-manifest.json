@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/static/css/main.b383458e.css",
-    "main.js": "/static/js/main.f63e40d2.js",
+    "main.js": "/static/js/main.3b24ae3b.js",
     "static/media/NorthStarImage.png": "/static/media/NorthStarImage.9ae15536f0368fa6977f.png",
     "static/media/ViPER.png": "/static/media/ViPER.440f4b8c6ccb9d20c882.png",
+    "static/media/profile.jpg": "/static/media/profile.88a96d6a2bc1717d9c09.jpg",
     "static/media/CanastaScoresheetIcon.png": "/static/media/CanastaScoresheetIcon.b6273505f9296040f43d.png",
     "static/media/SNAPpyImage.png": "/static/media/SNAPpyImage.4e448b1f11fe3597f939.png",
     "static/media/Cataldo.png": "/static/media/Cataldo.da669874b3aa17332a01.png",
     "static/media/KanbasImage.png": "/static/media/KanbasImage.da3cd3839103ee85ddfc.png",
-    "static/media/profile.jpg": "/static/media/profile.e19a26262d844d74ebab.jpg",
     "static/media/Northeastern.png": "/static/media/Northeastern.fb23fcdf5a6dd023bbec.png",
     "static/media/InterfaithAmerica.png": "/static/media/InterfaithAmerica.7d3a42ceb53a7229e044.png",
     "static/media/MAStateSeal.png": "/static/media/MAStateSeal.7312996f76d85bb2ee73.png",
@@ -21,10 +21,10 @@
     "static/media/Generate.svg": "/static/media/Generate.ed9bec6fe626c3e47f98.svg",
     "index.html": "/index.html",
     "main.b383458e.css.map": "/static/css/main.b383458e.css.map",
-    "main.f63e40d2.js.map": "/static/js/main.f63e40d2.js.map"
+    "main.3b24ae3b.js.map": "/static/js/main.3b24ae3b.js.map"
   },
   "entrypoints": [
     "static/css/main.b383458e.css",
-    "static/js/main.f63e40d2.js"
+    "static/js/main.3b24ae3b.js"
   ]
 }
